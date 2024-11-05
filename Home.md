@@ -10,7 +10,7 @@ This Wiki serves as a central guide to explore various architectural approaches 
 
 KotlinLastCrusade is our shared guide and projects for best architecture and coding practices using Kotlin.
 
-## Project Index
+## Projects Index
 
 Explore a collection of projects that showcase various architectural patterns and coding practices in Kotlin. Each link below provides in-depth details on implementation and best practices to enhance your development skills:
 
