@@ -16,7 +16,7 @@ Explore a collection of projects that showcase various architectural patterns an
 
 **1**. [KotlinLastCrusade1](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase)
 
-**2**. Next project soon.
+**2**. Next one soon.
 
 ---
 
