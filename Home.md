@@ -16,8 +16,6 @@ Explore a collection of projects that showcase various architectural patterns an
 
 **1**. [KotlinLastCrusade1](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase)
 
-(i) "This pattern makes your app more scalable, as classes calling suspend functions don't have to worry about what Dispatcher to use for what type of work. This responsibility lies in the class that does the work." (https://developer.android.com/kotlin/coroutines/coroutines-best-practices)
-
 **2**. Next project soon.
 
 ---
