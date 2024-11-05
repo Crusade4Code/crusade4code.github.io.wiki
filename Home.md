@@ -6,7 +6,7 @@ This Wiki serves as a central guide to explore various architectural approaches 
 
 ---
 
-# [KotlinLastCrusadeA](https://github.com/Crusade4Code/crusade4code.github.io/wiki/KotlinLastCrusade1)
+# KotlinLastCrusade
 
 KotlinLastCrusade is our shared guide and projects for best architecture and coding practices using Kotlin.
 
@@ -14,7 +14,7 @@ KotlinLastCrusade is our shared guide and projects for best architecture and cod
 
 Explore a collection of projects that showcase various architectural patterns and coding practices in Kotlin. Each link below provides in-depth details on implementation and best practices to enhance your development skills:
 
-**1**. [KotlinLastCrusade1](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase)
+**1**. [KotlinLastCrusade1](./KotlinLastCrusade1)
 
 **2**. Next one soon.
 
