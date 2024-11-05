@@ -6,7 +6,7 @@ This Wiki serves as a central guide to explore various architectural approaches 
 
 ---
 
-# [KotlinLastCrusade] (https://github.com/Crusade4Code/crusade4code.github.io/wiki/KotlinLastCrusade1)
+# [KotlinLastCrusade](https://github.com/Crusade4Code/crusade4code.github.io/wiki/KotlinLastCrusade1)
 
 KotlinLastCrusade is our shared guide and projects for best architecture and coding practices using Kotlin.
 
