@@ -25,7 +25,7 @@ This project retrieves and displays GitHub user information by interacting with 
 
 ---
 
-## Architecture Overview and Application of SOLID Principles
+### Architecture Overview and Application of SOLID Principles
 
 The project is structured using **Clean Architecture**, separating code into the following layers:
 
@@ -35,7 +35,7 @@ The project is structured using **Clean Architecture**, separating code into the
 
 Each layer is designed to depend on abstractions rather than concrete implementations, in line with SOLID principles, ensuring a clear and maintainable codebase.
 
-### SOLID Principles in Action
+#### SOLID Principles in Action
 
 1. **Single Responsibility Principle (SRP)**
 
@@ -83,22 +83,22 @@ Each layer is designed to depend on abstractions rather than concrete implementa
 
 ---
 
-## Code Structure and Flow
+### Code Structure and Flow
 
 The code structure follows a layered architecture, where each layer has specific responsibilities and depends only on abstractions. Below is a breakdown of how data flows through each layer, with SOLID principles applied in each step.
 
-### Data Layer
+#### Data Layer
 
 - **GitHubApi**: Interface that defines API endpoints using Retrofit.
 - **RepoRepositoryImpl** and **UserRepositoryImpl**: Implementations of repository interfaces, responsible for data fetching and conversion.
 
-### Domain Layer
+#### Domain Layer
 
 - **Use Cases**: Encapsulate business logic in single classes, each with a specific function:
   - `GetUsersUseCase` for fetching a list of users.
   - `GetUserDetailsUseCase` for fetching details of a specific user.
   - `GetUserReposUseCase` for fetching repositories of a user.
 
-### Presentation Layer
+#### Presentation Layer
 
 - **ViewModels**: Rely on Use Cases to get data and observe it via LiveData, providing the data to the UI.
