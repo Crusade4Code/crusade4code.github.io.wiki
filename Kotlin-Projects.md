@@ -109,7 +109,7 @@ The code structure follows a layered architecture, where each layer has specific
 
 This principle relates to **responsibility for handling coroutines and Dispatchers** within an app, especially when working with Kotlin's coroutines and `suspend` functions. The main idea is to avoid making the classes that call `suspend` functions responsible for choosing the appropriate `Dispatcher` (e.g., `Dispatchers.IO` for network or database operations, `Dispatchers.Main` for UI updates). Instead, this responsibility should be **encapsulated within the class that actually performs the work**—such as a repository class. This separation simplifies the calling code and increases scalability and maintainability.
 
-#### Key Points of This Principle
+##### Key Points of This Principle
 
 1. **Separation of Concerns**
    - When using coroutines, a **Dispatcher** determines which thread the coroutine will run on.
@@ -141,7 +141,7 @@ This principle relates to **responsibility for handling coroutines and Dispatche
 
 ---
 
-#### Example Implementation
+##### Example Implementation
 
 In the code example, the repository implementation (`UserRepositoryImpl` and `RepoRepositoryImpl`) takes responsibility for the `Dispatcher`:
 
@@ -163,7 +163,7 @@ class UserRepositoryImpl(
 
 Here, `defaultDispatcher` (in this case, `Dispatchers.Default`) is managed within the repository, ensuring the correct thread is used for this specific type of work. This pattern encapsulates the decision of which `Dispatcher` to use, keeping the calling code simple.
 
-#### Benefits of This Pattern
+##### Benefits of This Pattern
 
 - **Easier Testing**: You can mock the `defaultDispatcher` for tests, making it easier to test in isolation.
 - **Reduced Complexity for Callers**: The ViewModel or Use Case does not have to worry about which Dispatcher is appropriate.
