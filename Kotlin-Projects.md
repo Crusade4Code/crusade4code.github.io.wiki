@@ -1,7 +1,7 @@
 ##  KotlinLastCrusade1
 
 - **Link**: https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase
-- **Description**: This project uses Github API to get information from Users and Repos in a user-details screen. The proposal is to use Clean Architecture concepts inside Repositories, through Repository Interfaces, Mappers and UseCases. Also to use Koin as Dependency Injection. Unit Tests. And some important concepts to a better use of Dispatchers according to  which teaches about change the Dispatchers inside repositories, since it does the true work. **(i)**.
+- **Description**: This project uses Github API to get information from Users and Repos in a user-details screen. The proposal is to use Clean Architecture concepts inside Repositories, through Repository Interfaces, Mappers and UseCases. Also to use Koin as Dependency Injection. Unit Tests. And some important concepts like [Dispatcher Responsibility in Coroutine Design](https://).
 
 ### Technologies and Tools
 
@@ -17,13 +17,11 @@
     - **Use-case**
 - **Unit Tests**: For testing critical application logic.
 
-**(i)** "This pattern makes your app more scalable, as classes calling suspend functions don't have to worry about what Dispatcher to use for what type of work. This responsibility lies in the class that does the work." (https://developer.android.com/kotlin/coroutines/coroutines-best-practices)
+---
 
 ### SOLID and architecture
 
 This project retrieves and displays GitHub user information by interacting with the GitHub API, allowing users to see a list of users, details of a specific user, and repositories associated with that user. The implementation is modular and adheres to SOLID principles and Clean Architecture to ensure scalability, maintainability, and testability.
-
----
 
 ### Architecture Overview and Application of SOLID Principles
 
@@ -102,3 +100,73 @@ The code structure follows a layered architecture, where each layer has specific
 #### Presentation Layer
 
 - **ViewModels**: Rely on Use Cases to get data and observe it via LiveData, providing the data to the UI.
+
+---
+
+### Architecture strategies
+
+#### Explanation of Dispatcher Responsibility in Coroutine Design
+
+This principle relates to **responsibility for handling coroutines and Dispatchers** within an app, especially when working with Kotlin's coroutines and `suspend` functions. The main idea is to avoid making the classes that call `suspend` functions responsible for choosing the appropriate `Dispatcher` (e.g., `Dispatchers.IO` for network or database operations, `Dispatchers.Main` for UI updates). Instead, this responsibility should be **encapsulated within the class that actually performs the work**—such as a repository class. This separation simplifies the calling code and increases scalability and maintainability.
+
+#### Key Points of This Principle
+
+1. **Separation of Concerns**
+   - When using coroutines, a **Dispatcher** determines which thread the coroutine will run on.
+   - The calling code (such as a ViewModel or Use Case) should not need to know or care about which Dispatcher to use; it should simply call the function and handle the result.
+   - **Example**: Instead of specifying a `Dispatcher` in the ViewModel, the `Repository` implementation is responsible for running a network call on `Dispatchers.IO`.
+
+2. **Responsibility of the Class Doing the Work**
+   - The `Repository` (or any class performing the work) is closer to the actual operation being executed and is, therefore, the best place to decide on the Dispatcher.
+   - This approach reduces coupling between layers. If the repository class controls the `Dispatcher`, changes to the type of work (e.g., switching to a new networking library) don’t require changes in the ViewModel or Use Case.
+
+3. **Simpler and More Readable Calling Code**
+   - The caller can simply use the `suspend` function without worrying about how it’s executed behind the scenes.
+   - Example:
+     ```kotlin
+     class MyViewModel(private val repository: RepoRepository) : ViewModel() {
+         fun fetchUserData(username: String) {
+             viewModelScope.launch {
+                 val userRepos = repository.getUserRepos(username)
+                 // The ViewModel doesn’t need to know which Dispatcher is used inside getUserRepos.
+             }
+         }
+     }
+     ```
+   - Here, `fetchUserData` simply calls `repository.getUserRepos()`, without managing which Dispatcher to use. The `Repository` internally decides to use `Dispatchers.IO`.
+
+4. **Scalability and Reusability**
+   - When `Dispatcher` logic is confined to the repository or data layer, it becomes easier to reuse these functions across the app, regardless of where they’re called from.
+   - This pattern is especially useful in large applications where multiple classes might call the same `suspend` functions. Changes to the threading behavior can be managed within a single repository class without needing updates across the codebase.
+
+---
+
+#### Example Implementation
+
+In the code example, the repository implementation (`UserRepositoryImpl` and `RepoRepositoryImpl`) takes responsibility for the `Dispatcher`:
+
+```kotlin
+class UserRepositoryImpl(
+    private val api: GitHubApi,
+    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
+) : UserRepository {
+    override suspend fun getUsers(): List<User> = withContext(defaultDispatcher) { 
+        api.getUsers().toDomainList() 
+    }
+
+    override suspend fun getUserDetails(username: String): User =
+        withContext(defaultDispatcher) { 
+            api.getUserDetails(username).toDomain() 
+        }
+}
+```
+
+Here, `defaultDispatcher` (in this case, `Dispatchers.Default`) is managed within the repository, ensuring the correct thread is used for this specific type of work. This pattern encapsulates the decision of which `Dispatcher` to use, keeping the calling code simple.
+
+#### Benefits of This Pattern
+
+- **Easier Testing**: You can mock the `defaultDispatcher` for tests, making it easier to test in isolation.
+- **Reduced Complexity for Callers**: The ViewModel or Use Case does not have to worry about which Dispatcher is appropriate.
+- **Improved Scalability**: Any future changes to the Dispatcher strategy (e.g., if more computation-intensive work is added) only need to happen within the repository.
+
+In summary, this pattern delegates the choice of `Dispatcher` to the class that knows best about the work being done. This separation promotes clean, maintainable, and testable code while following best practices for coroutine usage.
