@@ -105,7 +105,7 @@ The code structure follows a layered architecture, where each layer has specific
 
 ### Architecture strategies
 
-#### Explanation of Dispatcher Responsibility in Coroutine Design
+#### Dispatcher Responsibility in Coroutine Design
 
 This principle relates to **responsibility for handling coroutines and Dispatchers** within an app, especially when working with Kotlin's coroutines and `suspend` functions. The main idea is to avoid making the classes that call `suspend` functions responsible for choosing the appropriate `Dispatcher` (e.g., `Dispatchers.IO` for network or database operations, `Dispatchers.Main` for UI updates). Instead, this responsibility should be **encapsulated within the class that actually performs the work**—such as a repository class. This separation simplifies the calling code and increases scalability and maintainability.
 
