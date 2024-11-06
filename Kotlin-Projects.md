@@ -1,7 +1,7 @@
 ##  KotlinLastCrusade1
 
 - **Link**: https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase
-- **Description**: This project uses Github API to get information from Users and Repos in a user-details screen. The proposal is to use Clean Architecture concepts inside Repositories, through Repository Interfaces, Mappers and UseCases. Also to use Koin as Dependency Injection. Unit Tests. And some important concepts like [Dispatcher Responsibility in Coroutine Design](https://).
+- **Description**: This project uses Github API to get information from Users and Repos in a user-details screen. The proposal is to use Clean Architecture concepts inside Repositories, through Repository Interfaces, Mappers and UseCases. Also to use Koin as Dependency Injection. Unit Tests. And some important concepts like [Dispatcher Responsibility in Coroutine Design](./Kotlin-Projects#dispatcher-responsibility-in-coroutine-design).
 
 ### Technologies and Tools
 
