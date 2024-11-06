@@ -14,7 +14,7 @@ KotlinLastCrusade is our shared guide and projects for best architecture and cod
 
 Explore a collection of projects that showcase various architectural patterns and coding practices in Kotlin. Each link below provides in-depth details on implementation and best practices to enhance your development skills:
 
-**1**. [KotlinLastCrusade1](./Kotlin-Projects#kotlinlastcrusade1)
+### **1**. [KotlinLastCrusade1](./Kotlin-Projects#kotlinlastcrusade1)
  - **Retrofit, Koin, LiveData, Unit Tests, Navigation, XML, Clean Architecture (Repository/RepositoryImpl, Mapper, Use-case)** 
 
 **2**. Next one soon.
