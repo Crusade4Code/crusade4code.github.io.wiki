@@ -21,7 +21,7 @@
 
 This project retrieves and displays GitHub user information by interacting with the GitHub API, allowing users to see a list of users, details of a specific user, and repositories associated with that user. The implementation is modular and adheres to SOLID principles and Clean Architecture to ensure scalability, maintainability, and testability.
 
-### Architecture Overview and Application of SOLID Principles
+#### Architecture Overview and Application of SOLID Principles
 
 The project is structured using **Clean Architecture**, separating code into the following layers:
 
