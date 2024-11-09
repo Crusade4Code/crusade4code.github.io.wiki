@@ -5,7 +5,6 @@
 
 - **Retrofit**: For network requests to the GitHub API.
 - **Koin**: For dependency injection, allowing modular and decoupled components.
-- **LiveData**: For observing and updating the UI with reactive data.
 - **Navigation**: For managing screen navigation.
 - **XML**: For UI layout.
 - **Clean Architecture**: 
@@ -14,6 +13,12 @@
     - **Mappers**
     - **Use-case**
 - **Unit Tests**: For testing critical application logic.
+
+- Branch **main**:
+  - **LiveData**: For observing and updating the UI with reactive data.
+
+- Branch **flow**:
+  - **Flow**: For asynchronous and reactive data streams, enabling non-blocking and continuous data collection and manipulation.
 
 ---
 
