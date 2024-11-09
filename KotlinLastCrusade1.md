@@ -15,9 +15,9 @@
 - **Unit Tests**: For testing critical application logic.
 
 - _**Branches**_
-  - **main**
+  - _**main**_
     - **LiveData**: For observing and updating the UI with reactive data.
-  - **flow**
+  - _**flow**_
     - **Flow**: For asynchronous and reactive data streams, enabling non-blocking and continuous data collection and manipulation.
 
 ---
