@@ -14,11 +14,11 @@
     - **Use-case**
 - **Unit Tests**: For testing critical application logic.
 
-- Branch **main**:
-  - **LiveData**: For observing and updating the UI with reactive data.
-
-- Branch **flow**:
-  - **Flow**: For asynchronous and reactive data streams, enabling non-blocking and continuous data collection and manipulation.
+- Branches
+  - **main**:
+    - **LiveData**: For observing and updating the UI with reactive data.
+  - **flow**:
+    - **Flow**: For asynchronous and reactive data streams, enabling non-blocking and continuous data collection and manipulation.
 
 ---
 
