@@ -13,8 +13,7 @@
     - **Mappers**
     - **Use-case**
 - **Unit Tests**: For testing critical application logic.
-- **[flow](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase/tree/flow)**
-  - **Flow**: For asynchronous and reactive data streams, enabling non-blocking and continuous data collection and manipulation.
+- **Flow**: For asynchronous and reactive data streams, enabling non-blocking and continuous data collection and manipulation.
 
 ---
 
