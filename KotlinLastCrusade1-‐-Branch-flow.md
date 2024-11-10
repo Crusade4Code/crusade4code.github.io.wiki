@@ -13,12 +13,8 @@
     - **Mappers**
     - **Use-case**
 - **Unit Tests**: For testing critical application logic.
-
-- **[Branches]**
-  - **[main](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase/tree/main)**
-    - **LiveData**: For observing and updating the UI with reactive data.
-  - **[flow](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase/tree/flow)**
-    - **Flow**: For asynchronous and reactive data streams, enabling non-blocking and continuous data collection and manipulation.
+- **[flow](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase/tree/flow)**
+  - **Flow**: For asynchronous and reactive data streams, enabling non-blocking and continuous data collection and manipulation.
 
 ---
 
@@ -103,12 +99,8 @@ The code structure follows a layered architecture, where each layer has specific
 #### Presentation Layer
 
 - **ViewModels**: 
-
-  - **[Branches]**
-    - **[main](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase/tree/main)**
-      - **LiveData**: Rely on Use Cases to get data and observe it via LiveData, providing the data to the UI.
-    - **[flow](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase/tree/flow)**
-      - **Flow**: Rely on Use Cases to get data as Flow streams and collect them in a coroutine scope. The ViewModel processes the Flow data and emits it to the UI using StateFlow for continuous observation and updates.
+  - **[flow](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase/tree/flow)**
+    - **Flow**: Rely on Use Cases to get data as Flow streams and collect them in a coroutine scope. The ViewModel processes the Flow data and emits it to the UI using StateFlow for continuous observation and updates.
 
 ---
 
