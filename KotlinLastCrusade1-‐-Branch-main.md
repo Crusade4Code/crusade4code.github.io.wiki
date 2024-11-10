@@ -97,8 +97,7 @@ The code structure follows a layered architecture, where each layer has specific
 
 #### Presentation Layer
 
-- **ViewModels**: 
-  - **LiveData**: Rely on Use Cases to get data and observe it via LiveData, providing the data to the UI.
+- **ViewModels**: Rely on Use Cases to get data and observe it via LiveData, providing the data to the UI.
 
 ---
 
