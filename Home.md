@@ -16,10 +16,9 @@ Explore a collection of projects that showcase various architectural patterns an
 
 ### **1**. [KotlinLastCrusade1](./KotlinLastCrusade1)
 **Retrofit, Koin, Unit Tests, Navigation, XML, Clean Architecture (Repository/RepositoryImpl, Mapper, Use-case)** 
-#### **[Branches]**
-##### **[main](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase/tree/main)**
+#### **1.1.** [Branch main - Livedata](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase/tree/main)
   - **LiveData**: For observing and updating the UI with reactive data.
-##### **[flow](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase/tree/flow)**
+#### **1.2.** **[Branch flow](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase/tree/flow)**
   - **Flow**: For asynchronous and reactive data streams, enabling non-blocking and continuous data collection and manipulation.
 
 
