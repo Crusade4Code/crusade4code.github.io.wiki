@@ -15,12 +15,12 @@ KotlinLastCrusade is our shared guide and projects for best architecture and cod
 Explore a collection of projects that showcase various architectural patterns and coding practices in Kotlin. Each link below provides in-depth details on implementation and best practices to enhance your development skills:
 
 ### **1**. [KotlinLastCrusade1](./KotlinLastCrusade1)
- - **Retrofit, Koin, Unit Tests, Navigation, XML, Clean Architecture (Repository/RepositoryImpl, Mapper, Use-case)** 
- - **[Branches]**
-   - **[main](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase/tree/main)**
-     - **LiveData**: For observing and updating the UI with reactive data.
-   - **[flow](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase/tree/flow)**
-     - **Flow**: For asynchronous and reactive data streams, enabling non-blocking and continuous data collection and manipulation.
+**Retrofit, Koin, Unit Tests, Navigation, XML, Clean Architecture (Repository/RepositoryImpl, Mapper, Use-case)** 
+#### **[Branches]**
+##### **[main](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase/tree/main)**
+  - **LiveData**: For observing and updating the UI with reactive data.
+##### **[flow](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase/tree/flow)**
+  - **Flow**: For asynchronous and reactive data streams, enabling non-blocking and continuous data collection and manipulation.
 
 
 **2**. Next one soon.
