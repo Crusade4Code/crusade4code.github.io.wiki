@@ -97,9 +97,7 @@ The code structure follows a layered architecture, where each layer has specific
 
 #### Presentation Layer
 
-- **ViewModels**: 
-  - **[flow](https://github.com/Crusade4Code/kotlinlastcrusade1-xml-koin-mapper-usecase/tree/flow)**
-    - **Flow**: Rely on Use Cases to get data as Flow streams and collect them in a coroutine scope. The ViewModel processes the Flow data and emits it to the UI using StateFlow for continuous observation and updates.
+- **ViewModels**: Rely on Use Cases to get data as Flow streams and collect them in a coroutine scope. The ViewModel processes the Flow data and emits it to the UI using StateFlow for continuous observation and updates.
 
 ---
 
