@@ -146,20 +146,33 @@ In the code example, the repository implementation (`UserRepositoryImpl` and `Re
 ```kotlin
 class UserRepositoryImpl(
     private val api: GitHubApi,
-    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
+    private val dispatchersProvider: DispatchersProvider,
 ) : UserRepository {
-    override suspend fun getUsers(): List<User> = withContext(defaultDispatcher) { 
-        api.getUsers().toDomainList() 
+    // Private method to get users
+    private suspend fun getUsers(): List<User> =
+        withContext(dispatchersProvider.default) { api.getUsers().toDomainList() }
+
+    // New method to return Flow with all users
+    override fun getUsersFlow(): Flow<List<User>> = flow {
+        // Emits the list of users obtained from API
+        val userList = getUsers()
+        emit(userList)
     }
 
-    override suspend fun getUserDetails(username: String): User =
-        withContext(defaultDispatcher) { 
-            api.getUserDetails(username).toDomain() 
-        }
+    // Private method to get user details from the API
+    private suspend fun fetchUserDetails(username: String): User =
+        withContext(dispatchersProvider.default) { api.getUserDetails(username).toDomain() }
+
+    // Public method to return user details as Flow
+    override fun getUserDetailsFlow(username: String): Flow<User> = flow {
+        // Emit the user details retrieved from the API
+        val userDetails = fetchUserDetails(username) // Call the private method
+        emit(userDetails) // Emit the user details
+    }
 }
 ```
 
-Here, `defaultDispatcher` (in this case, `Dispatchers.Default`) is managed within the repository, ensuring the correct thread is used for this specific type of work. This pattern encapsulates the decision of which `Dispatcher` to use, keeping the calling code simple.
+Here, `defaultDispatcher` (in this case, `dispatchersProvider.default`) is managed within the repository, ensuring the correct thread is used for this specific type of work. This pattern encapsulates the decision of which `Dispatcher` to use, keeping the calling code simple.
 
 ##### Benefits of This Pattern
 
