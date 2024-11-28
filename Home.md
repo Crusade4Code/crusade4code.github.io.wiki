@@ -47,4 +47,4 @@ Each project page includes:
 ---
 
 ## Contributions
-Contributions to improve or add new examples are welcome! Feel free to open a pull request or submit a question or suggestion in the Issues tab.
+Contributions to improve or add new examples are welcome! Feel free to open a pull request or submit a question or suggestion in the Crusade4Code [Issues](https://github.com/Crusade4Code/crusade4code.github.io/issues) tab, or in each Issues tab of each individual project.
